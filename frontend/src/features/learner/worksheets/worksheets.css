@@ -166,10 +166,14 @@
   cursor: pointer;
 }
 
+/*
+ * The sheet is centered with auto margins rather than justify-content: center, because
+ * centering pushes an overflowing sheet off the left edge (under the controls, unscrollable).
+ * Auto margins collapse to 0 when there's no room, so a narrow preview scrolls instead.
+ */
 .worksheet__preview {
   display: flex;
   flex: 1;
-  justify-content: center;
   min-width: 0;
   overflow-x: auto;
 }
@@ -183,6 +187,7 @@
   width: 8.5in;
   min-height: 11in;
   flex-shrink: 0;
+  margin-inline: auto;
   font-family: Inter, Helvetica, Arial, sans-serif;
   color: var(--paper-ink);
   background-color: #ffffff;
@@ -287,9 +292,6 @@
     flex-basis: auto;
   }
 
-  .worksheet__preview {
-    justify-content: flex-start;
-  }
 }
 
 /* Print only the sheet: hide app chrome and controls, and let the page flow naturally. */
