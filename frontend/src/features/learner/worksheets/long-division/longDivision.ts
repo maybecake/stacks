@@ -1,5 +1,5 @@
 import { gridLayout, type GridLayout } from "../gridLayout";
-import { randomInt } from "../random";
+import { pick, randomInt } from "../random";
 
 export type Difficulty = "easy" | "medium" | "hard" | "custom";
 export type PresetDifficulty = Exclude<Difficulty, "custom">;
@@ -112,7 +112,7 @@ export function generateProblems(
   const problems: DivisionProblem[] = [];
   for (let i = 0; i < count; i++) {
     if (useExact) {
-      const divisor = exactDivisors[randomInt(rng, 0, exactDivisors.length - 1)];
+      const divisor = pick(exactDivisors, rng);
       const [minQ, maxQ] = exactQuotientBounds(divisor, range)!;
       problems.push(makeProblem(i + 1, divisor, divisor * randomInt(rng, minQ, maxQ)));
     } else {

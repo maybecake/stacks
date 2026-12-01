@@ -1,0 +1,103 @@
+/* Fraction cards: equation across the top, work space below. Frame comes from ProblemGrid. */
+.fraction-problem {
+  --fraction-font-size: 1.6rem;
+  --pie-size: 0.62in;
+
+  justify-content: flex-start;
+  gap: 0.6rem;
+  min-height: 190px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: var(--fraction-font-size);
+  font-weight: 600;
+  color: var(--paper-ink);
+  padding-top: 1.25rem;
+}
+
+.problem-grid--rows-5 .fraction-problem {
+  min-height: 150px;
+}
+
+.problem-grid--cols-3 .fraction-problem {
+  --fraction-font-size: 1.35rem;
+  --pie-size: 0.4in;
+}
+
+.fraction-problem__equation {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.fraction-problem__op {
+  font-weight: 400;
+}
+
+/* Blank to write the answer on, wide enough for a mixed number */
+.fraction-problem__answer {
+  display: inline-block;
+  width: 2.4em;
+  height: 1.8em;
+  border-bottom: 2px solid var(--paper-ink);
+}
+
+.fraction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+}
+
+.fraction__whole {
+  font-size: 1.25em;
+}
+
+.fraction__stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8em;
+  line-height: 1.1;
+}
+
+.fraction__num {
+  min-width: 1.2em;
+  text-align: center;
+  border-bottom: 2px solid var(--paper-ink);
+  padding: 0 0.1em;
+}
+
+/* Pie charts, one circle per whole: shaded slices show the fraction. Pies shrink below --pie-size when a row has many circles (e.g. 2 1/2 + 2 2/5 → 6 circles). */
+.fraction-problem__pies {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.fraction-pies {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.fraction-pie {
+  flex-shrink: 1;
+  width: var(--pie-size);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.fraction-pie__fill {
+  fill: #94a3b8;
+}
+
+.fraction-pie__slice,
+.fraction-pie__outline {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}

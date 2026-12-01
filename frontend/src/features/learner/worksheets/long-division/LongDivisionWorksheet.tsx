@@ -3,9 +3,8 @@ import { findLayout } from "../gridLayout";
 import { ProblemCard, ProblemGrid } from "../ProblemGrid";
 import { mulberry32 } from "../random";
 import { useSheetCode } from "../useSheetCode";
-import { WorksheetControls } from "../WorksheetControls";
-import { CheckboxField, ChoiceGroup, FieldGroup, SelectField, TextField } from "../WorksheetFields";
-import { WorksheetSheet } from "../WorksheetSheet";
+import { CheckboxField, ChoiceGroup, FieldGroup, SelectField } from "../WorksheetFields";
+import { WorksheetPage } from "../WorksheetPage";
 import { LONG_DIVISION_CODEC } from "./longDivisionCode";
 import {
   DIFFICULTY_PRESETS,
@@ -105,8 +104,8 @@ const DivisionProblemCard: React.FC<{
 };
 
 const LongDivisionWorksheet: React.FC = () => {
-  const { settings, code, update, reseed, load, title, setTitle } =
-    useSheetCode(LONG_DIVISION_CODEC);
+  const sheet = useSheetCode(LONG_DIVISION_CODEC);
+  const { settings, update } = sheet;
   const { difficulty, layoutId, workStyle, noRemainders, showNumbers, seed } = settings;
   // Raw text of the custom range inputs, so half-typed values aren't clamped while editing.
   const [customRange, setCustomRange] = useState(() => toCustomRangeInput(settings.customRange));
@@ -129,86 +128,80 @@ const LongDivisionWorksheet: React.FC = () => {
   };
 
   const handleLoad = (input: string) => {
-    const loaded = load(input);
+    const loaded = sheet.load(input);
     if (loaded) setCustomRange(toCustomRangeInput(loaded.customRange));
     return loaded !== null;
   };
 
   return (
-    <div className="worksheet">
-      <WorksheetControls code={code} onReseed={reseed} onLoad={handleLoad}>
-        <ChoiceGroup
-          legend="Difficulty"
-          options={DIFFICULTY_OPTIONS}
-          value={difficulty}
-          onChange={(value) => update({ difficulty: value })}
-        />
-
-        {difficulty === "custom" && (
-          <div className="worksheet__custom">
-            {CUSTOM_FIELDS.map(({ key, label }) => (
-              <label key={key} className="worksheet__custom-field">
-                <span>{label}</span>
-                <input
-                  type="number"
-                  className="worksheet__input"
-                  value={customRange[key]}
-                  onChange={(e) => handleCustomChange(key, e.target.value)}
-                />
-              </label>
-            ))}
-          </div>
-        )}
-
-        <SelectField
-          label="Layout & quantity"
-          options={DIVISION_LAYOUTS}
-          value={layoutId}
-          onChange={(value) => update({ layoutId: value })}
-        />
-        <SelectField
-          label="Work area"
-          options={WORK_STYLES}
-          value={workStyle}
-          onChange={(value) => update({ workStyle: value })}
-        />
-        <FieldGroup label="Options">
-          <CheckboxField
-            label="No remainders (exact division)"
-            checked={noRemainders}
-            onChange={(checked) => update({ noRemainders: checked })}
+    <WorksheetPage
+      sheet={sheet}
+      defaultTitle={DEFAULT_TITLE}
+      instructions="Solve each problem. Show all work in the space provided."
+      onLoad={handleLoad}
+      controls={
+        <>
+          <ChoiceGroup
+            legend="Difficulty"
+            options={DIFFICULTY_OPTIONS}
+            value={difficulty}
+            onChange={(value) => update({ difficulty: value })}
           />
-          <CheckboxField
-            label="Show problem numbers"
-            checked={showNumbers}
-            onChange={(checked) => update({ showNumbers: checked })}
-          />
-        </FieldGroup>
-        <TextField
-          label="Worksheet title"
-          value={title}
-          placeholder={DEFAULT_TITLE}
-          onChange={setTitle}
-        />
-      </WorksheetControls>
 
-      <WorksheetSheet
-        title={title || DEFAULT_TITLE}
-        instructions="Solve each problem. Show all work in the space provided."
-        code={code}
-      >
-        <ProblemGrid layout={layout}>
-          {problems.map((p) => (
-            <DivisionProblemCard
-              key={p.id}
-              problem={p}
-              workStyle={workStyle}
-              showNumber={showNumbers}
+          {difficulty === "custom" && (
+            <div className="worksheet__custom">
+              {CUSTOM_FIELDS.map(({ key, label }) => (
+                <label key={key} className="worksheet__custom-field">
+                  <span>{label}</span>
+                  <input
+                    type="number"
+                    className="worksheet__input"
+                    value={customRange[key]}
+                    onChange={(e) => handleCustomChange(key, e.target.value)}
+                  />
+                </label>
+              ))}
+            </div>
+          )}
+
+          <SelectField
+            label="Layout & quantity"
+            options={DIVISION_LAYOUTS}
+            value={layoutId}
+            onChange={(value) => update({ layoutId: value })}
+          />
+          <SelectField
+            label="Work area"
+            options={WORK_STYLES}
+            value={workStyle}
+            onChange={(value) => update({ workStyle: value })}
+          />
+          <FieldGroup label="Options">
+            <CheckboxField
+              label="No remainders (exact division)"
+              checked={noRemainders}
+              onChange={(checked) => update({ noRemainders: checked })}
             />
-          ))}
-        </ProblemGrid>
-      </WorksheetSheet>
-    </div>
+            <CheckboxField
+              label="Show problem numbers"
+              checked={showNumbers}
+              onChange={(checked) => update({ showNumbers: checked })}
+            />
+          </FieldGroup>
+        </>
+      }
+    >
+      <ProblemGrid layout={layout}>
+        {problems.map((p) => (
+          <DivisionProblemCard
+            key={p.id}
+            problem={p}
+            workStyle={workStyle}
+            showNumber={showNumbers}
+          />
+        ))}
+      </ProblemGrid>
+    </WorksheetPage>
   );
 };
 

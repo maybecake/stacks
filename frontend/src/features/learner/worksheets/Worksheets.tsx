@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { AdditionWorksheet } from "./addition/AdditionWorksheet";
+import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import "./worksheets.css";
 
@@ -13,6 +14,7 @@ type WorksheetGenerator = {
 /** Add new generators here; each one owns its controls and renders a <WorksheetSheet>. */
 const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "addition", label: "Addition", component: AdditionWorksheet },
+  { id: "fractions", label: "Fractions", component: FractionsWorksheet },
   { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
 ];
 

@@ -15,6 +15,11 @@ export function randomInt(rng: () => number, min: number, max: number): number {
   return Math.floor(rng() * (max - min + 1)) + min;
 }
 
+/** A random item from a non-empty list. */
+export function pick<T>(items: readonly T[], rng: () => number): T {
+  return items[randomInt(rng, 0, items.length - 1)];
+}
+
 /** Seeds are always 6 digits so they are easy to read off a printed sheet and type back in. */
 export const SEED_DIGITS = 6;
 

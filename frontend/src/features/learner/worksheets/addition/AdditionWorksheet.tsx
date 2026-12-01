@@ -3,9 +3,8 @@ import { findLayout } from "../gridLayout";
 import { ProblemCard, ProblemGrid } from "../ProblemGrid";
 import { mulberry32 } from "../random";
 import { useSheetCode } from "../useSheetCode";
-import { WorksheetControls } from "../WorksheetControls";
-import { CheckboxField, ChoiceGroup, FieldGroup, SelectField, TextField } from "../WorksheetFields";
-import { WorksheetSheet } from "../WorksheetSheet";
+import { CheckboxField, ChoiceGroup, FieldGroup, SelectField } from "../WorksheetFields";
+import { WorksheetPage } from "../WorksheetPage";
 import {
   ADDITION_FORMATS,
   ADDITION_LAYOUTS,
@@ -76,7 +75,8 @@ const AdditionProblemCard: React.FC<{
 };
 
 const AdditionWorksheet: React.FC = () => {
-  const { settings, code, update, reseed, load, title, setTitle } = useSheetCode(ADDITION_CODEC);
+  const sheet = useSheetCode(ADDITION_CODEC);
+  const { settings, update } = sheet;
   const { maxSum, layoutId, format, allowZero, showNumbers, counting, seed } = settings;
   const layout = findLayout(ADDITION_LAYOUTS, layoutId);
 
@@ -86,69 +86,62 @@ const AdditionWorksheet: React.FC = () => {
   );
 
   return (
-    <div className="worksheet">
-      <WorksheetControls code={code} onReseed={reseed} onLoad={(input) => load(input) !== null}>
-        <ChoiceGroup
-          legend="Numbers"
-          options={MAX_SUM_OPTIONS}
-          value={maxSum}
-          onChange={(value) => update({ maxSum: value })}
-        />
-        <SelectField
-          label="Layout & quantity"
-          options={ADDITION_LAYOUTS}
-          value={layoutId}
-          onChange={(value) => update({ layoutId: value })}
-        />
-        <SelectField
-          label="Problem style"
-          options={ADDITION_FORMATS}
-          value={format}
-          onChange={(value) => update({ format: value })}
-        />
-        <FieldGroup label="Options">
-          <CheckboxField
-            label="Counting shapes to help add"
-            checked={counting}
-            onChange={(checked) => update({ counting: checked })}
+    <WorksheetPage
+      sheet={sheet}
+      defaultTitle={DEFAULT_TITLE}
+      instructions="Add the numbers. Write the answer in the box."
+      controls={
+        <>
+          <ChoiceGroup
+            legend="Numbers"
+            options={MAX_SUM_OPTIONS}
+            value={maxSum}
+            onChange={(value) => update({ maxSum: value })}
           />
-          <CheckboxField
-            label="Include zero (e.g. 0 + 4)"
-            checked={allowZero}
-            onChange={(checked) => update({ allowZero: checked })}
+          <SelectField
+            label="Layout & quantity"
+            options={ADDITION_LAYOUTS}
+            value={layoutId}
+            onChange={(value) => update({ layoutId: value })}
           />
-          <CheckboxField
-            label="Show problem numbers"
-            checked={showNumbers}
-            onChange={(checked) => update({ showNumbers: checked })}
+          <SelectField
+            label="Problem style"
+            options={ADDITION_FORMATS}
+            value={format}
+            onChange={(value) => update({ format: value })}
           />
-        </FieldGroup>
-        <TextField
-          label="Worksheet title"
-          value={title}
-          placeholder={DEFAULT_TITLE}
-          onChange={setTitle}
-        />
-      </WorksheetControls>
-
-      <WorksheetSheet
-        title={title || DEFAULT_TITLE}
-        instructions="Add the numbers. Write the answer in the box."
-        code={code}
-      >
-        <ProblemGrid layout={layout}>
-          {problems.map((p) => (
-            <AdditionProblemCard
-              key={p.id}
-              problem={p}
-              format={format}
-              showNumber={showNumbers}
-              counting={counting}
+          <FieldGroup label="Options">
+            <CheckboxField
+              label="Counting shapes to help add"
+              checked={counting}
+              onChange={(checked) => update({ counting: checked })}
             />
-          ))}
-        </ProblemGrid>
-      </WorksheetSheet>
-    </div>
+            <CheckboxField
+              label="Include zero (e.g. 0 + 4)"
+              checked={allowZero}
+              onChange={(checked) => update({ allowZero: checked })}
+            />
+            <CheckboxField
+              label="Show problem numbers"
+              checked={showNumbers}
+              onChange={(checked) => update({ showNumbers: checked })}
+            />
+          </FieldGroup>
+        </>
+      }
+    >
+      <ProblemGrid layout={layout}>
+        {problems.map((p) => (
+          <AdditionProblemCard
+            key={p.id}
+            problem={p}
+            format={format}
+            showNumber={showNumbers}
+            counting={counting}
+          />
+        ))}
+      </ProblemGrid>
+    </WorksheetPage>
   );
 };
 
