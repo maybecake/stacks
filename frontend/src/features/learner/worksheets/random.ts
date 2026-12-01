@@ -40,3 +40,26 @@ export function shuffle<T>(items: readonly T[], rng: () => number): T[] {
   }
   return result;
 }
+
+/**
+ * Build `count` problems with `make`, skipping repeats (by `key`) until the settings clearly
+ * can't produce enough distinct ones. `make` may return null to reject a draw.
+ * Each problem gets a 1-based `id` in order.
+ */
+export function uniqueProblems<T>(
+  count: number,
+  make: () => T | null,
+  key: (problem: T) => string,
+): (T & { id: number })[] {
+  const problems: (T & { id: number })[] = [];
+  const seen = new Set<string>();
+  for (let attempts = 1; problems.length < count; attempts++) {
+    const problem = make();
+    if (problem === null) continue;
+    const k = key(problem);
+    if (seen.has(k) && attempts < count * 50) continue;
+    seen.add(k);
+    problems.push({ ...problem, id: problems.length + 1 });
+  }
+  return problems;
+}

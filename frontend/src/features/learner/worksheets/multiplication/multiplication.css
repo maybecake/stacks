@@ -1,0 +1,49 @@
+/* Multiplication cards: column multiplication, plus an area model on the first row. */
+.multiplication-problem {
+  justify-content: flex-start;
+  gap: 0.6rem;
+  min-height: 150px;
+  font-size: 1.5rem;
+  color: var(--paper-ink);
+  padding-top: 1rem;
+}
+
+.problem-grid--cols-4 .multiplication-problem {
+  font-size: 1.2rem;
+}
+
+.problem-grid--rows-5 .multiplication-problem {
+  font-size: 1.1rem;
+  min-height: 0;
+}
+
+.problem-grid--rows-3 .multiplication-problem {
+  min-height: 230px;
+}
+
+/* Area model: expanded-form headers with empty boxes for each partial product */
+.area-model {
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.5em;
+  font-weight: 700;
+}
+
+.area-model th {
+  color: var(--paper-muted);
+  padding: 0.15em 0.35em;
+}
+
+.area-model tbody th {
+  text-align: right;
+}
+
+.area-model td {
+  min-width: 3.2em;
+  height: 2em;
+  border: 1.5px solid var(--paper-ink);
+}
+
+.area-model__corner {
+  font-weight: 400;
+}

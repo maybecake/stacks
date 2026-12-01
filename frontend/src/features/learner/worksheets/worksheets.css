@@ -282,6 +282,43 @@
   color: #94a3b8;
 }
 
+/* Column arithmetic (StackedProblem.tsx): one character per place-value column */
+.stacked-problem {
+  --stacked-cell: 0.8em;
+
+  display: inline-grid;
+  grid-template-columns: repeat(var(--stacked-cols), var(--stacked-cell));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.stacked-problem__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.stacked-problem__cell {
+  text-align: center;
+}
+
+.stacked-problem__row--blank .stacked-problem__cell {
+  height: 1.15em;
+  border-right: 1px dotted var(--paper-rule);
+  border-bottom: 1px dotted var(--paper-rule);
+}
+
+.stacked-problem__row--blank .stacked-problem__cell:first-child {
+  border-left: 1px dotted var(--paper-rule);
+}
+
+.stacked-problem__rule {
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--paper-ink);
+  margin: 0.1em 0;
+}
+
 @media (max-width: 900px) {
   .worksheet {
     flex-direction: column;
@@ -291,7 +328,6 @@
   .worksheet__controls {
     flex-basis: auto;
   }
-
 }
 
 /* Print only the sheet: hide app chrome and controls, and let the page flow naturally. */
