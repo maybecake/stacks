@@ -1,5 +1,6 @@
 import React from "react";
 import type { GridLayout } from "./gridLayout";
+import "./worksheets.css";
 
 type ProblemGridProps = {
   layout: GridLayout;

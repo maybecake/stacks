@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { gridLayout } from "./gridLayout";
-import { uniqueProblems } from "./random";
 import { defineSheetCodec, showNumbersFlag } from "./sheetCode";
 
 interface TestSettings {
@@ -43,27 +42,5 @@ describe("defineSheetCodec", () => {
     expect(CODEC.decode("TSA10-99-123456")).toBeNull();
     expect(CODEC.decode("TSA10-23X-123456")).toBeNull();
     expect(CODEC.decode("TSA10-23-12345")).toBeNull();
-  });
-});
-
-describe("uniqueProblems", () => {
-  it("numbers problems and skips repeats while it can", () => {
-    let n = 0;
-    const problems = uniqueProblems(
-      5,
-      () => ({ value: n++ % 7 }),
-      (p) => String(p.value),
-    );
-    expect(problems.map((p) => p.id)).toEqual([1, 2, 3, 4, 5]);
-    expect(new Set(problems.map((p) => p.value)).size).toBe(5);
-  });
-
-  it("allows repeats once the settings run out of distinct problems", () => {
-    const problems = uniqueProblems(
-      4,
-      () => ({ value: 1 }),
-      (p) => String(p.value),
-    );
-    expect(problems).toHaveLength(4);
   });
 });

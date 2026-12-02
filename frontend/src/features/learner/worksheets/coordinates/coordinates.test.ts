@@ -25,11 +25,12 @@ describe("randomPoints", () => {
 });
 
 describe("generateCoordinateProblems", () => {
-  it("is deterministic and alternates in mix mode", () => {
+  it("is deterministic and evenly mixed in mix mode", () => {
     const make = (seed: number) => generateCoordinateProblems("mix", 4, mulberry32(seed));
     expect(make(1)).toEqual(make(1));
     expect(make(1)).not.toEqual(make(2));
-    expect(make(1).map((p) => p.kind)).toEqual(["read", "plot", "read", "plot"]);
+    const kinds = make(1).map((p) => p.kind);
+    expect(kinds.filter((k) => k === "read")).toHaveLength(2);
   });
 });
 

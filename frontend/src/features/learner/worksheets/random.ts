@@ -63,3 +63,15 @@ export function uniqueProblems<T>(
   }
   return problems;
 }
+
+/**
+ * Deals items from shuffled decks of `items`, so a mixed sheet gets each kind equally often
+ * without the fixed cycle that lines kinds up in columns (e.g. a 3-kind cycle on 3 columns).
+ */
+export function dealer<T>(items: readonly T[], rng: () => number): () => T {
+  let deck: T[] = [];
+  return () => {
+    if (deck.length === 0) deck = shuffle(items, rng);
+    return deck.pop()!;
+  };
+}

@@ -1,5 +1,5 @@
 import { gridLayout, type GridLayout } from "../gridLayout";
-import { randomInt, uniqueProblems } from "../random";
+import { dealer, randomInt, uniqueProblems } from "../random";
 
 export type CoordinateMode = "read" | "plot" | "mix";
 
@@ -54,11 +54,11 @@ export function generateCoordinateProblems(
   count: number,
   rng: () => number,
 ): CoordinateProblem[] {
-  let turn = 0;
+  const nextKind = dealer(["read", "plot"] as const, rng);
   return uniqueProblems(
     count,
     () => ({
-      kind: mode === "mix" ? (turn++ % 2 === 0 ? "read" : "plot") : mode,
+      kind: mode === "mix" ? nextKind() : mode,
       points: randomPoints(POINTS_PER_GRID, rng),
     }),
     (p) => JSON.stringify(p.points),

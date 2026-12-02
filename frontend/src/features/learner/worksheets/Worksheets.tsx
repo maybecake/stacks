@@ -1,5 +1,7 @@
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
+// Shared styles load before any generator's own stylesheet, so generators can override them.
+import "./worksheets.css";
 import { AdditionWorksheet } from "./addition/AdditionWorksheet";
 import { AnglesWorksheet } from "./angles/AnglesWorksheet";
 import { AreaPerimeterWorksheet } from "./area-perimeter/AreaPerimeterWorksheet";
@@ -12,7 +14,6 @@ import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
 import { VolumeWorksheet } from "./volume/VolumeWorksheet";
-import "./worksheets.css";
 
 type WorksheetGenerator = {
   id: string;

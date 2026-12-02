@@ -2,6 +2,7 @@ import React from "react";
 import { WorksheetControls } from "./WorksheetControls";
 import { TextField } from "./WorksheetFields";
 import { WorksheetSheet } from "./WorksheetSheet";
+import "./worksheets.css";
 
 /** The parts of `useSheetCode` the page shell needs. */
 type SheetState = {

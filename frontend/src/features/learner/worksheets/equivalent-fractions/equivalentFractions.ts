@@ -1,6 +1,6 @@
 import { gcd, type Fraction } from "../fractions/fractions";
 import { gridLayout, type GridLayout } from "../gridLayout";
-import { pick, randomInt, uniqueProblems } from "../random";
+import { dealer, pick, randomInt, uniqueProblems } from "../random";
 
 export type EquivalenceMode = "missing" | "simplify" | "compare" | "mix";
 export type Comparison = "<" | ">" | "=";
@@ -138,17 +138,17 @@ function problemKey(p: MissingProblem | SimplifyProblem | CompareProblem): strin
   }
 }
 
-/** Random problems for a mode; "mix" deals the three kinds in turn. */
+/** Random problems for a mode; "mix" deals the three kinds evenly, in shuffled order. */
 export function generateEquivalenceProblems(
   mode: EquivalenceMode,
   count: number,
   rng: () => number,
 ): EquivalenceProblem[] {
-  let turn = 0;
+  const nextKind = dealer(MODES, rng);
   return uniqueProblems(
     count,
     () => {
-      const kind = mode === "mix" ? MODES[turn++ % MODES.length] : mode;
+      const kind = mode === "mix" ? nextKind() : mode;
       if (kind === "missing") return missingProblem(rng);
       return kind === "simplify" ? simplifyProblem(rng) : compareProblem(rng);
     },

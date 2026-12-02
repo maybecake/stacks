@@ -1,5 +1,5 @@
 import { gridLayout, type GridLayout } from "../gridLayout";
-import { randomInt, uniqueProblems } from "../random";
+import { dealer, randomInt, uniqueProblems } from "../random";
 
 export type FactorMode = "factors" | "prime" | "multiples" | "tree" | "mix";
 export type FactorRange = 50 | 100;
@@ -90,10 +90,10 @@ export function generateFactorProblems(
   count: number,
   rng: () => number,
 ): FactorProblem[] {
-  let turn = 0;
+  const nextKind = dealer(KINDS, rng);
   return uniqueProblems(
     count,
-    () => makeProblem(mode === "mix" ? KINDS[turn++ % KINDS.length] : mode, max, rng),
+    () => makeProblem(mode === "mix" ? nextKind() : mode, max, rng),
     (p) => `${p.kind} ${p.n}`,
   );
 }

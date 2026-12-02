@@ -1,5 +1,5 @@
 import { gridLayout, type GridLayout } from "../gridLayout";
-import { pick, randomInt, uniqueProblems } from "../random";
+import { dealer, pick, randomInt, uniqueProblems } from "../random";
 
 export type AngleMode = "classify" | "measure" | "missing" | "mix";
 export type AngleClass = "acute" | "right" | "obtuse" | "straight";
@@ -139,11 +139,11 @@ export function generateAngleProblems(
   count: number,
   rng: () => number,
 ): AngleProblem[] {
-  let turn = 0;
+  const nextKind = dealer(MODES, rng);
   return uniqueProblems(
     count,
     () => {
-      const kind = mode === "mix" ? MODES[turn++ % MODES.length] : mode;
+      const kind = mode === "mix" ? nextKind() : mode;
       if (kind === "classify") return classifyProblem(rng);
       return kind === "measure" ? measureProblem(rng) : missingProblem(rng);
     },
