@@ -1,0 +1,109 @@
+/* Factors & multiples cards: a number and space to answer, laid out per kind of question. */
+.factor-problem {
+  justify-content: space-around;
+  gap: 0.4rem;
+  min-height: 140px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--paper-ink);
+  padding-top: 1.25rem;
+}
+
+.problem-grid--rows-4 .factor-problem {
+  min-height: 185px;
+}
+
+.problem-grid--rows-6 .factor-problem {
+  min-height: 0;
+  font-size: 0.85rem;
+}
+
+.factor-problem__n {
+  font-size: 1.3em;
+}
+
+.factor-problem__big {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.factor-problem__prompt {
+  font-weight: 600;
+}
+
+/* Writing lines for a list of factors */
+.factor-problem__line {
+  align-self: stretch;
+  height: 1.4em;
+  border-bottom: 1.5px solid var(--paper-rule);
+}
+
+.factor-problem__choices {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 600;
+}
+
+.factor-problem__blanks {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.1em;
+  font-weight: 600;
+  white-space: pre;
+}
+
+/* Long factorizations (72 = 2 × 2 × 2 × 3 × 3) print smaller to stay on one line */
+.factor-problem__blanks--long {
+  font-size: 0.85em;
+}
+
+/* Blanks for the multiples, three to a row */
+.factor-problem__multiples {
+  display: grid;
+  grid-template-columns: repeat(3, 2.6em);
+  gap: 0.5em 0.8em;
+}
+
+.factor-problem__multiples .factor-problem__blank {
+  width: auto;
+}
+
+.factor-problem__blank {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.2em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+
+/* Top of a factor tree: the number, two branches, two empty circles */
+.factor-problem__tree {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.factor-problem__branches {
+  width: 5.5em;
+  height: 1.6em;
+}
+
+.factor-problem__branches line {
+  stroke: var(--paper-ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.factor-problem__circles {
+  display: flex;
+  gap: 2.4em;
+}
+
+.factor-problem__circle {
+  width: 1.9em;
+  height: 1.9em;
+  border: 1.5px solid var(--paper-ink);
+  border-radius: 50%;
+}

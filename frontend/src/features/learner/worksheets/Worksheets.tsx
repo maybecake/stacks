@@ -6,6 +6,7 @@ import { AreaPerimeterWorksheet } from "./area-perimeter/AreaPerimeterWorksheet"
 import { CoordinatesWorksheet } from "./coordinates/CoordinatesWorksheet";
 import { DecimalsWorksheet } from "./decimals/DecimalsWorksheet";
 import { EquivalentFractionsWorksheet } from "./equivalent-fractions/EquivalentFractionsWorksheet";
+import { FactorsWorksheet } from "./factors/FactorsWorksheet";
 import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
@@ -36,6 +37,7 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "decimals", label: "Decimals", component: DecimalsWorksheet },
   { id: "multiplication", label: "Multiplication", component: MultiplicationWorksheet },
   { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
+  { id: "factors", label: "Factors & Multiples", component: FactorsWorksheet },
   { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
   { id: "angles", label: "Angles", component: AnglesWorksheet },
   { id: "volume", label: "Volume", component: VolumeWorksheet },
