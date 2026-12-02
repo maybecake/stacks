@@ -13,6 +13,7 @@ import { FractionMultiplicationWorksheet } from "./fraction-multiplication/Fract
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
+import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
 import { VolumeWorksheet } from "./volume/VolumeWorksheet";
 
@@ -41,6 +42,11 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "multiplication", label: "Multiplication", component: MultiplicationWorksheet },
   { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
   { id: "factors", label: "Factors & Multiples", component: FactorsWorksheet },
+  {
+    id: "order-of-operations",
+    label: "Order of Operations",
+    component: OrderOfOperationsWorksheet,
+  },
   { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
   { id: "angles", label: "Angles", component: AnglesWorksheet },
   { id: "volume", label: "Volume", component: VolumeWorksheet },
