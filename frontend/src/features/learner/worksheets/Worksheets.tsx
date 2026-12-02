@@ -13,6 +13,7 @@ import { FractionMultiplicationWorksheet } from "./fraction-multiplication/Fract
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
+import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
 import { VolumeWorksheet } from "./volume/VolumeWorksheet";
 
 type WorksheetGenerator = {
@@ -24,6 +25,7 @@ type WorksheetGenerator = {
 /** Add new generators here; each one owns its controls and renders a <WorksheetSheet>. */
 const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "addition", label: "Addition", component: AdditionWorksheet },
+  { id: "place-value", label: "Place Value", component: PlaceValueWorksheet },
   { id: "fractions", label: "Fractions", component: FractionsWorksheet },
   {
     id: "equivalent-fractions",
