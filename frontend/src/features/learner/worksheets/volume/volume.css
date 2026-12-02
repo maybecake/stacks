@@ -1,0 +1,66 @@
+/* Volume cards: a box drawn in 3-D with an answer blank underneath. */
+.volume-problem {
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--paper-ink);
+  padding-top: 1.25rem;
+}
+
+.problem-grid--cols-3 .volume-problem {
+  font-size: 0.8rem;
+}
+
+.prism-drawing {
+  width: 100%;
+  max-height: 1.45in;
+}
+
+.problem-grid--rows-3 .prism-drawing {
+  max-height: 2.1in;
+}
+
+.prism-drawing__face {
+  stroke: var(--paper-ink);
+  stroke-width: 1.75px;
+  stroke-linejoin: round;
+}
+
+.prism-drawing__face--front {
+  fill: #ffffff;
+}
+
+.prism-drawing__face--top {
+  fill: #e2e8f0;
+}
+
+.prism-drawing__face--side {
+  fill: #cbd5e1;
+}
+
+.prism-drawing__edge {
+  stroke: var(--paper-ink);
+  stroke-width: 1px;
+}
+
+.prism-drawing__label {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--paper-ink);
+}
+
+.volume-problem__answer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3em;
+  align-self: stretch;
+  white-space: nowrap;
+}
+
+.volume-problem__blank {
+  flex: 1;
+  max-width: 5em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}

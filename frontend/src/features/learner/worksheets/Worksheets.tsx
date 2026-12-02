@@ -9,6 +9,7 @@ import { FractionMultiplicationWorksheet } from "./fraction-multiplication/Fract
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
+import { VolumeWorksheet } from "./volume/VolumeWorksheet";
 import "./worksheets.css";
 
 type WorksheetGenerator = {
@@ -36,6 +37,7 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
   { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
   { id: "angles", label: "Angles", component: AnglesWorksheet },
+  { id: "volume", label: "Volume", component: VolumeWorksheet },
 ];
 
 const Worksheets: React.FC = () => {
