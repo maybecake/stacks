@@ -25,37 +25,64 @@ type WorksheetGenerator = {
   component: React.FC;
 };
 
+type WorksheetGroup = {
+  label: string;
+  generators: WorksheetGenerator[];
+};
+
 /** Add new generators here; each one owns its controls and renders a <WorksheetSheet>. */
-const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
-  { id: "addition", label: "Addition", component: AdditionWorksheet },
-  { id: "place-value", label: "Place Value", component: PlaceValueWorksheet },
-  { id: "fractions", label: "Fractions", component: FractionsWorksheet },
+const WORKSHEET_GROUPS: WorksheetGroup[] = [
   {
-    id: "equivalent-fractions",
-    label: "Equivalent Fractions",
-    component: EquivalentFractionsWorksheet,
+    label: "Numbers",
+    generators: [
+      { id: "addition", label: "Addition", component: AdditionWorksheet },
+      { id: "place-value", label: "Place Value", component: PlaceValueWorksheet },
+      { id: "multiplication", label: "Multiplication", component: MultiplicationWorksheet },
+      { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
+      { id: "factors", label: "Factors & Multiples", component: FactorsWorksheet },
+      {
+        id: "order-of-operations",
+        label: "Order of Operations",
+        component: OrderOfOperationsWorksheet,
+      },
+    ],
   },
   {
-    id: "fraction-multiplication",
-    label: "Multiplying Fractions",
-    component: FractionMultiplicationWorksheet,
+    label: "Fractions & decimals",
+    generators: [
+      { id: "fractions", label: "Add & Subtract Fractions", component: FractionsWorksheet },
+      {
+        id: "equivalent-fractions",
+        label: "Equivalent Fractions",
+        component: EquivalentFractionsWorksheet,
+      },
+      {
+        id: "fraction-multiplication",
+        label: "Multiplying Fractions",
+        component: FractionMultiplicationWorksheet,
+      },
+      { id: "decimals", label: "Decimals", component: DecimalsWorksheet },
+    ],
   },
-  { id: "decimals", label: "Decimals", component: DecimalsWorksheet },
-  { id: "multiplication", label: "Multiplication", component: MultiplicationWorksheet },
-  { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
-  { id: "factors", label: "Factors & Multiples", component: FactorsWorksheet },
   {
-    id: "order-of-operations",
-    label: "Order of Operations",
-    component: OrderOfOperationsWorksheet,
+    label: "Geometry",
+    generators: [
+      { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
+      { id: "angles", label: "Angles", component: AnglesWorksheet },
+      { id: "volume", label: "Volume", component: VolumeWorksheet },
+      { id: "coordinates", label: "Coordinate Plane", component: CoordinatesWorksheet },
+    ],
   },
-  { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
-  { id: "angles", label: "Angles", component: AnglesWorksheet },
-  { id: "volume", label: "Volume", component: VolumeWorksheet },
-  { id: "coordinates", label: "Coordinate Plane", component: CoordinatesWorksheet },
-  { id: "measurement", label: "Measurement", component: MeasurementWorksheet },
-  { id: "elapsed-time", label: "Elapsed Time", component: ElapsedTimeWorksheet },
+  {
+    label: "Measurement",
+    generators: [
+      { id: "measurement", label: "Unit Conversions", component: MeasurementWorksheet },
+      { id: "elapsed-time", label: "Elapsed Time", component: ElapsedTimeWorksheet },
+    ],
+  },
 ];
+
+const WORKSHEET_GENERATORS = WORKSHEET_GROUPS.flatMap((group) => group.generators);
 
 const Worksheets: React.FC = () => {
   const { worksheet } = useParams();
@@ -67,16 +94,26 @@ const Worksheets: React.FC = () => {
   return (
     <div className="worksheets">
       <nav className="worksheets__picker" aria-label="Worksheet type">
-        {WORKSHEET_GENERATORS.map((g) => (
-          <button
-            key={g.id}
-            type="button"
-            className={`worksheets__picker-item${g.id === activeId ? " worksheets__picker-item--active" : ""}`}
-            aria-pressed={g.id === activeId}
-            onClick={() => navigate(`/learner/worksheets/${g.id}`)}
+        {WORKSHEET_GROUPS.map((group) => (
+          <div
+            key={group.label}
+            className="worksheets__picker-group"
+            role="group"
+            aria-label={group.label}
           >
-            {g.label}
-          </button>
+            <span className="worksheets__picker-label">{group.label}</span>
+            {group.generators.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                className={`worksheets__picker-item${g.id === activeId ? " worksheets__picker-item--active" : ""}`}
+                aria-pressed={g.id === activeId}
+                onClick={() => navigate(`/learner/worksheets/${g.id}`)}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
         ))}
       </nav>
       <ActiveGenerator key={active.id} />
