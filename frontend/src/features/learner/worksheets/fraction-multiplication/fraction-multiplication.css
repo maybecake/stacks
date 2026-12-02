@@ -1,0 +1,84 @@
+/* Multiplying fraction cards: equation on top, a picture of the product on the first row. */
+.fraction-product {
+  --pie-size: 0.55in;
+
+  justify-content: flex-start;
+  gap: 0.6rem;
+  min-height: 190px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--paper-ink);
+  padding-top: 1.25rem;
+}
+
+.problem-grid--rows-5 .fraction-product {
+  min-height: 150px;
+}
+
+.problem-grid--cols-3 .fraction-product {
+  --pie-size: 0.4in;
+
+  font-size: 1.35rem;
+}
+
+.fraction-product__equation,
+.fraction-product__model {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.fraction-product__model {
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.fraction-product__op {
+  font-weight: 400;
+}
+
+.fraction-product__plus {
+  flex-shrink: 0;
+  font-weight: 400;
+  color: var(--paper-muted);
+}
+
+/* Blank to write the answer on, wide enough for a mixed number */
+.fraction-product__answer {
+  display: inline-block;
+  width: 2.4em;
+  height: 1.8em;
+  border-bottom: 2px solid var(--paper-ink);
+}
+
+/* Area model (FractionAreaModel.tsx) */
+.fraction-area-model {
+  width: calc(var(--pie-size) * 2.2);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.fraction-area-model__shade {
+  fill: #cbd5e1;
+}
+
+.fraction-area-model__hatch {
+  stroke: var(--paper-ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.fraction-area-model__line,
+.fraction-area-model__outline {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.fraction-area-model__outline {
+  stroke-width: 1.5px;
+}

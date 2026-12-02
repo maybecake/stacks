@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { AdditionWorksheet } from "./addition/AdditionWorksheet";
 import { EquivalentFractionsWorksheet } from "./equivalent-fractions/EquivalentFractionsWorksheet";
+import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
@@ -21,6 +22,11 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
     id: "equivalent-fractions",
     label: "Equivalent Fractions",
     component: EquivalentFractionsWorksheet,
+  },
+  {
+    id: "fraction-multiplication",
+    label: "Multiplying Fractions",
+    component: FractionMultiplicationWorksheet,
   },
   { id: "multiplication", label: "Multiplication", component: MultiplicationWorksheet },
   { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
