@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { AdditionWorksheet } from "./addition/AdditionWorksheet";
+import { AreaPerimeterWorksheet } from "./area-perimeter/AreaPerimeterWorksheet";
 import { DecimalsWorksheet } from "./decimals/DecimalsWorksheet";
 import { EquivalentFractionsWorksheet } from "./equivalent-fractions/EquivalentFractionsWorksheet";
 import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
@@ -32,6 +33,7 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "decimals", label: "Decimals", component: DecimalsWorksheet },
   { id: "multiplication", label: "Multiplication", component: MultiplicationWorksheet },
   { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
+  { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
 ];
 
 const Worksheets: React.FC = () => {

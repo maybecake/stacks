@@ -1,0 +1,66 @@
+/* Area & perimeter cards: a drawn shape with answer blanks underneath. */
+.shape-problem {
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--paper-ink);
+  padding-top: 1.25rem;
+}
+
+.problem-grid--cols-3 .shape-problem {
+  font-size: 0.8rem;
+}
+
+.shape-drawing {
+  width: 100%;
+  overflow: visible;
+  max-height: 1.25in;
+}
+
+.problem-grid--rows-3 .shape-drawing {
+  max-height: 2in;
+}
+
+.problem-grid--rows-5 .shape-drawing {
+  max-height: 0.85in;
+}
+
+.shape-drawing__grid {
+  stroke: #94a3b8;
+  stroke-width: 1px;
+}
+
+.shape-drawing__outline {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.shape-drawing__label {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--paper-ink);
+}
+
+.shape-problem__answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-self: stretch;
+}
+
+.shape-problem__answer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3em;
+  white-space: nowrap;
+}
+
+.shape-problem__blank {
+  flex: 1;
+  max-width: 5em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
