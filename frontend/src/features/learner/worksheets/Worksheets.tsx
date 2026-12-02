@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { AdditionWorksheet } from "./addition/AdditionWorksheet";
 import { AnglesWorksheet } from "./angles/AnglesWorksheet";
 import { AreaPerimeterWorksheet } from "./area-perimeter/AreaPerimeterWorksheet";
+import { CoordinatesWorksheet } from "./coordinates/CoordinatesWorksheet";
 import { DecimalsWorksheet } from "./decimals/DecimalsWorksheet";
 import { EquivalentFractionsWorksheet } from "./equivalent-fractions/EquivalentFractionsWorksheet";
 import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
@@ -38,6 +39,7 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
   { id: "angles", label: "Angles", component: AnglesWorksheet },
   { id: "volume", label: "Volume", component: VolumeWorksheet },
+  { id: "coordinates", label: "Coordinate Plane", component: CoordinatesWorksheet },
 ];
 
 const Worksheets: React.FC = () => {
