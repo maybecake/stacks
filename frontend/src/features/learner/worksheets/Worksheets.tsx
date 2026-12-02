@@ -12,6 +12,7 @@ import { FactorsWorksheet } from "./factors/FactorsWorksheet";
 import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
+import { MeasurementWorksheet } from "./measurement/MeasurementWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
 import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
@@ -51,6 +52,7 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "angles", label: "Angles", component: AnglesWorksheet },
   { id: "volume", label: "Volume", component: VolumeWorksheet },
   { id: "coordinates", label: "Coordinate Plane", component: CoordinatesWorksheet },
+  { id: "measurement", label: "Measurement", component: MeasurementWorksheet },
 ];
 
 const Worksheets: React.FC = () => {
