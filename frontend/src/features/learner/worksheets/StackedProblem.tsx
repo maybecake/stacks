@@ -6,7 +6,7 @@ type StackedProblemProps = {
   operator: string;
   /** Blank rows for partial products, ruled off before the answer row. */
   workRows?: number;
-  /** Columns including the operator's; defaults to the widest operand plus one. */
+  /** Columns including the operator's; defaults to the widest operand plus a spare column for a carry. */
   width?: number;
 };
 
@@ -18,7 +18,7 @@ const StackedProblem: React.FC<StackedProblemProps> = ({
   operands,
   operator,
   workRows = 0,
-  width = Math.max(...operands.map((o) => o.length)) + 1,
+  width = Math.max(...operands.map((o) => o.length)) + 2,
 }) => {
   const blankRow = (key: string) => (
     <div key={key} className="stacked-problem__row stacked-problem__row--blank">

@@ -1,0 +1,20 @@
+/* Decimal cards: column addition / subtraction with the points lined up. */
+.decimal-problem {
+  justify-content: center;
+  min-height: 140px;
+  font-size: 1.6rem;
+  color: var(--paper-ink);
+}
+
+.problem-grid--rows-4 .decimal-problem {
+  min-height: 190px;
+  font-size: 1.9rem;
+}
+
+.problem-grid--cols-4 .decimal-problem {
+  font-size: 1.4rem;
+}
+
+.problem-grid--rows-6 .decimal-problem {
+  min-height: 0;
+}
