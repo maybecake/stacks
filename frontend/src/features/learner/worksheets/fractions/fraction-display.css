@@ -1,0 +1,63 @@
+/* Fractions as printed (FractionText.tsx) and as pie charts (FractionPies.tsx). */
+.fraction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+}
+
+.fraction__whole {
+  font-size: 1.25em;
+}
+
+.fraction__stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8em;
+  line-height: 1.1;
+}
+
+.fraction__num {
+  min-width: 1.2em;
+  text-align: center;
+  border-bottom: 2px solid var(--paper-ink);
+  padding: 0 0.1em;
+}
+
+/* Empty box for a missing numerator or denominator */
+.fraction__blank {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.05em;
+  border: 1.5px solid var(--paper-ink);
+  border-radius: 0.12em;
+  margin: 0.08em 0;
+}
+
+/* Pie charts, one circle per whole. Pies shrink below --pie-size when a row has many circles. */
+.fraction-pies {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.fraction-pie {
+  flex-shrink: 1;
+  width: var(--pie-size, 0.6in);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.fraction-pie__fill {
+  fill: #94a3b8;
+}
+
+.fraction-pie__slice,
+.fraction-pie__outline {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}

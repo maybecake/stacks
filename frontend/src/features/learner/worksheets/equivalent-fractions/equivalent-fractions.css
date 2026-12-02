@@ -1,0 +1,56 @@
+/* Equivalent fraction cards: one short equation, with pie charts on the first row. */
+.equivalence-problem {
+  --pie-size: 0.55in;
+
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 120px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--paper-ink);
+}
+
+.problem-grid--rows-6 .equivalence-problem {
+  min-height: 105px;
+  font-size: 1.4rem;
+}
+
+.problem-grid--cols-4 .equivalence-problem {
+  --pie-size: 0.4in;
+
+  font-size: 1.25rem;
+}
+
+.equivalence-problem__equation,
+.equivalence-problem__pies {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.equivalence-problem__pies {
+  justify-content: center;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.equivalence-problem__op {
+  font-weight: 400;
+}
+
+/* Circle to write <, > or = in */
+.equivalence-problem__circle {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  border: 2px solid var(--paper-ink);
+  border-radius: 50%;
+}
+
+.equivalence-problem__circle--small {
+  width: 0.9em;
+  height: 0.9em;
+  border-width: 1.5px;
+  border-color: var(--paper-muted);
+}

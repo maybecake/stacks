@@ -40,32 +40,7 @@
   border-bottom: 2px solid var(--paper-ink);
 }
 
-.fraction {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.12em;
-}
-
-.fraction__whole {
-  font-size: 1.25em;
-}
-
-.fraction__stack {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 0.8em;
-  line-height: 1.1;
-}
-
-.fraction__num {
-  min-width: 1.2em;
-  text-align: center;
-  border-bottom: 2px solid var(--paper-ink);
-  padding: 0 0.1em;
-}
-
-/* Pie charts, one circle per whole: shaded slices show the fraction. Pies shrink below --pie-size when a row has many circles (e.g. 2 1/2 + 2 2/5 → 6 circles). */
+/* Pie charts for both fractions under the equation (up to 6 circles, e.g. 2 1/2 + 2 2/5). */
 .fraction-problem__pies {
   display: flex;
   justify-content: center;
@@ -73,31 +48,4 @@
   gap: 0.4rem;
   width: 100%;
   font-size: 1rem;
-}
-
-.fraction-pies {
-  display: flex;
-  flex: 0 1 auto;
-  gap: 0.15rem;
-  min-width: 0;
-}
-
-.fraction-pie {
-  flex-shrink: 1;
-  width: var(--pie-size);
-  min-width: 0;
-  height: auto;
-  aspect-ratio: 1;
-}
-
-.fraction-pie__fill {
-  fill: #94a3b8;
-}
-
-.fraction-pie__slice,
-.fraction-pie__outline {
-  fill: none;
-  stroke: var(--paper-ink);
-  stroke-width: 1.25px;
-  vector-effect: non-scaling-stroke;
 }

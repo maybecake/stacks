@@ -1,5 +1,6 @@
 import React from "react";
 import { formatFraction, toImproperNumerator, type Fraction } from "./fractions";
+import "./fraction-display.css";
 
 type PieProps = {
   /** Shaded slices, 0..den. */
@@ -63,4 +64,4 @@ const FractionPies: React.FC<FractionPiesProps> = ({ fraction, className }) => {
   );
 };
 
-export { FractionPies };
+export { FractionPies, Pie };

@@ -6,13 +6,13 @@ import { useSheetCode } from "../useSheetCode";
 import { CheckboxField, ChoiceGroup, FieldGroup, SelectField } from "../WorksheetFields";
 import { WorksheetPage } from "../WorksheetPage";
 import { FractionPies } from "./FractionPies";
+import { FractionText } from "./FractionText";
 import {
   DENOMINATOR_OPTIONS,
   FRACTION_LAYOUTS,
   KIND_OPTIONS,
   OPERATION_OPTIONS,
   generateFractionProblems,
-  type Fraction,
   type FractionOperation,
   type FractionProblem,
 } from "./fractions";
@@ -25,17 +25,6 @@ const INSTRUCTIONS: Record<FractionOperation, string> = {
   subtract: "Subtract the fractions. Write each answer in simplest form.",
   both: "Add or subtract the fractions. Write each answer in simplest form.",
 };
-
-/** Whole number (for mixed numbers) beside a stacked numerator / denominator. */
-const FractionText: React.FC<{ fraction: Fraction }> = ({ fraction }) => (
-  <span className="fraction">
-    {fraction.whole > 0 && <span className="fraction__whole">{fraction.whole}</span>}
-    <span className="fraction__stack">
-      <span className="fraction__num">{fraction.num}</span>
-      <span className="fraction__den">{fraction.den}</span>
-    </span>
-  </span>
-);
 
 const FractionProblemCard: React.FC<{
   problem: FractionProblem;
