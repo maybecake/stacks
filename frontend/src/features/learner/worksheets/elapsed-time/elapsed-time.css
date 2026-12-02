@@ -1,0 +1,114 @@
+/* Elapsed time cards: two clock faces, or start / time spent / end rows with one blank. */
+.elapsed-problem {
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper-ink);
+  padding-top: 1.25rem;
+}
+
+.problem-grid--cols-3 .elapsed-problem {
+  font-size: 0.9rem;
+}
+
+.elapsed-problem__row {
+  display: grid;
+  grid-template-columns: 6.2em auto;
+  align-items: end;
+  gap: 0.5em;
+  min-width: 13em;
+}
+
+.elapsed-problem__label {
+  color: var(--paper-muted);
+  text-align: right;
+}
+
+.elapsed-problem__answer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.3em;
+}
+
+.elapsed-problem__blank {
+  display: inline-block;
+  width: 2.6em;
+  height: 1.2em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+
+.elapsed-problem__clocks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.elapsed-problem__clocks figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8em;
+  color: var(--paper-muted);
+  margin: 0;
+}
+
+.elapsed-problem__arrow {
+  font-size: 1.4em;
+  color: var(--paper-muted);
+}
+
+/* Clock face (AnalogClock.tsx) */
+.analog-clock {
+  width: 1.15in;
+  height: 1.15in;
+}
+
+.problem-grid--rows-3 .analog-clock {
+  width: 1.45in;
+  height: 1.45in;
+}
+
+.problem-grid--cols-3 .analog-clock {
+  width: 0.95in;
+  height: 0.95in;
+}
+
+.analog-clock__face {
+  fill: #ffffff;
+  stroke: var(--paper-ink);
+  stroke-width: 2.5;
+}
+
+.analog-clock__tick {
+  stroke: var(--paper-muted);
+  stroke-width: 0.6;
+}
+
+.analog-clock__tick--hour {
+  stroke: var(--paper-ink);
+  stroke-width: 1.4;
+}
+
+.analog-clock__number {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--paper-ink);
+}
+
+.analog-clock__hand {
+  stroke: var(--paper-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.analog-clock__hand--hour {
+  stroke-width: 3.5;
+}
+
+.analog-clock__pin {
+  fill: var(--paper-ink);
+}

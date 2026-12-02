@@ -7,6 +7,7 @@ import { AnglesWorksheet } from "./angles/AnglesWorksheet";
 import { AreaPerimeterWorksheet } from "./area-perimeter/AreaPerimeterWorksheet";
 import { CoordinatesWorksheet } from "./coordinates/CoordinatesWorksheet";
 import { DecimalsWorksheet } from "./decimals/DecimalsWorksheet";
+import { ElapsedTimeWorksheet } from "./elapsed-time/ElapsedTimeWorksheet";
 import { EquivalentFractionsWorksheet } from "./equivalent-fractions/EquivalentFractionsWorksheet";
 import { FactorsWorksheet } from "./factors/FactorsWorksheet";
 import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
@@ -53,6 +54,7 @@ const WORKSHEET_GENERATORS: WorksheetGenerator[] = [
   { id: "volume", label: "Volume", component: VolumeWorksheet },
   { id: "coordinates", label: "Coordinate Plane", component: CoordinatesWorksheet },
   { id: "measurement", label: "Measurement", component: MeasurementWorksheet },
+  { id: "elapsed-time", label: "Elapsed Time", component: ElapsedTimeWorksheet },
 ];
 
 const Worksheets: React.FC = () => {
