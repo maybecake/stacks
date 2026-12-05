@@ -20,7 +20,7 @@ export interface EquivalenceSettings {
 }
 
 export const DEFAULT_EQUIVALENCE_SETTINGS: EquivalenceSettings = {
-  mode: "missing",
+  mode: "mix",
   layoutId: EQUIVALENCE_LAYOUTS[0].id,
   pies: true,
   showNumbers: true,

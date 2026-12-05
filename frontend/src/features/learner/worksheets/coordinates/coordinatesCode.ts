@@ -19,7 +19,7 @@ export interface CoordinateSettings {
 }
 
 export const DEFAULT_COORDINATE_SETTINGS: CoordinateSettings = {
-  mode: "read",
+  mode: "mix",
   layoutId: COORDINATE_LAYOUTS[0].id,
   showNumbers: true,
   seed: 0,

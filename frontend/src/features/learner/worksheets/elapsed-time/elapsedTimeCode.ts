@@ -21,7 +21,7 @@ export interface ElapsedSettings {
 }
 
 export const DEFAULT_ELAPSED_SETTINGS: ElapsedSettings = {
-  mode: "clocks",
+  mode: "mix",
   step: 5,
   layoutId: ELAPSED_LAYOUTS[0].id,
   showNumbers: true,

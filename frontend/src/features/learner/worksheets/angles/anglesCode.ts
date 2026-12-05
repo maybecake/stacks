@@ -19,7 +19,7 @@ export interface AngleSettings {
 }
 
 export const DEFAULT_ANGLE_SETTINGS: AngleSettings = {
-  mode: "classify",
+  mode: "mix",
   layoutId: ANGLE_LAYOUTS[0].id,
   showNumbers: true,
   seed: 0,

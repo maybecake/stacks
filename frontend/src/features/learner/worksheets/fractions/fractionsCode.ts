@@ -30,9 +30,9 @@ export interface FractionSettings {
 }
 
 export const DEFAULT_FRACTION_SETTINGS: FractionSettings = {
-  operation: "add",
-  kind: "proper",
-  denominators: "same",
+  operation: "both",
+  kind: "all",
+  denominators: "both",
   layoutId: FRACTION_LAYOUTS[0].id,
   pies: true,
   showNumbers: true,

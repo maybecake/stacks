@@ -23,8 +23,8 @@ export interface MeasurementSettings {
 }
 
 export const DEFAULT_MEASUREMENT_SETTINGS: MeasurementSettings = {
-  system: "customary",
-  direction: "down",
+  system: "mix",
+  direction: "all",
   layoutId: MEASUREMENT_LAYOUTS[0].id,
   chart: true,
   showNumbers: true,

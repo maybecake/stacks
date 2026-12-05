@@ -19,7 +19,7 @@ export interface VolumeSettings {
 }
 
 export const DEFAULT_VOLUME_SETTINGS: VolumeSettings = {
-  style: "cubes",
+  style: "mix",
   layoutId: VOLUME_LAYOUTS[0].id,
   showNumbers: true,
   seed: 0,

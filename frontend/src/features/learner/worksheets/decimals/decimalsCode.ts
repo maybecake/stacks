@@ -30,8 +30,8 @@ export interface DecimalSettings {
 }
 
 export const DEFAULT_DECIMAL_SETTINGS: DecimalSettings = {
-  operation: "add",
-  places: "tenths",
+  operation: "both",
+  places: "mixed",
   size: "ones",
   layoutId: DECIMAL_LAYOUTS[0].id,
   zeros: false,

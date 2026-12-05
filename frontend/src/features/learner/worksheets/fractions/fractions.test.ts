@@ -85,7 +85,7 @@ describe("fractions sheet code", () => {
     const code = encodeFractions(settings);
     expect(code).toBe("FSMD-35U-004321");
     expect(decodeFractions(code)).toEqual(settings);
-    expect(encodeFractions({ ...DEFAULT_FRACTION_SETTINGS, seed: 482913 })).toBe("FAPS-24P-482913");
+    expect(encodeFractions({ ...DEFAULT_FRACTION_SETTINGS, seed: 482913 })).toBe("FXXX-24P-482913");
   });
 
   it("accepts lowercase and whitespace, rejects bad codes", () => {

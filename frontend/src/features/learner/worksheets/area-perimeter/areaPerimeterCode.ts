@@ -28,8 +28,8 @@ export interface ShapeSettings {
 }
 
 export const DEFAULT_SHAPE_SETTINGS: ShapeSettings = {
-  question: "area",
-  shape: "rectangle",
+  question: "both",
+  shape: "mix",
   style: "grid",
   layoutId: SHAPE_LAYOUTS[0].id,
   showNumbers: true,

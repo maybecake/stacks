@@ -21,7 +21,7 @@ export interface FactorSettings {
 }
 
 export const DEFAULT_FACTOR_SETTINGS: FactorSettings = {
-  mode: "factors",
+  mode: "mix",
   range: 50,
   layoutId: FACTOR_LAYOUTS[0].id,
   showNumbers: true,

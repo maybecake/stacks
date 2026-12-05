@@ -28,7 +28,7 @@ export interface ColumnSettings {
 }
 
 export const DEFAULT_COLUMN_SETTINGS: ColumnSettings = {
-  operation: "add",
+  operation: "both",
   digits: 3,
   regrouping: "any",
   layoutId: COLUMN_LAYOUTS[0].id,

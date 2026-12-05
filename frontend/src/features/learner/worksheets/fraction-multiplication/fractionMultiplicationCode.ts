@@ -20,7 +20,7 @@ export interface FractionProductSettings {
 }
 
 export const DEFAULT_FRACTION_PRODUCT_SETTINGS: FractionProductSettings = {
-  kind: "whole",
+  kind: "all",
   layoutId: FRACTION_PRODUCT_LAYOUTS[0].id,
   models: true,
   showNumbers: true,

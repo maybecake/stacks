@@ -21,7 +21,7 @@ export interface PlaceValueSettings {
 }
 
 export const DEFAULT_PLACE_VALUE_SETTINGS: PlaceValueSettings = {
-  mode: "round",
+  mode: "mix",
   digits: 4,
   layoutId: PLACE_VALUE_LAYOUTS[0].id,
   showNumbers: true,
