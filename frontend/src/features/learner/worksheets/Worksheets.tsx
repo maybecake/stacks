@@ -6,6 +6,7 @@ import { AdditionWorksheet } from "./addition/AdditionWorksheet";
 import { AnglesWorksheet } from "./angles/AnglesWorksheet";
 import { AreaPerimeterWorksheet } from "./area-perimeter/AreaPerimeterWorksheet";
 import { CoordinatesWorksheet } from "./coordinates/CoordinatesWorksheet";
+import { DecimalConceptsWorksheet } from "./decimal-concepts/DecimalConceptsWorksheet";
 import { DecimalsWorksheet } from "./decimals/DecimalsWorksheet";
 import { ElapsedTimeWorksheet } from "./elapsed-time/ElapsedTimeWorksheet";
 import { EquivalentFractionsWorksheet } from "./equivalent-fractions/EquivalentFractionsWorksheet";
@@ -113,6 +114,12 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Decimals",
         keywords: "tenths hundredths add subtract",
         component: DecimalsWorksheet,
+      },
+      {
+        id: "decimal-concepts",
+        label: "Comparing & Rounding Decimals",
+        keywords: "compare round order fractions convert tenths hundredths thousandths",
+        component: DecimalConceptsWorksheet,
       },
     ],
   },

@@ -1,0 +1,73 @@
+/* Decimal concept cards: one short question each, with a blank, circle or row of blanks. */
+.decimal-concept {
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 105px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper-ink);
+  padding: 1.5rem 1rem 0.75rem;
+}
+
+.problem-grid--rows-8 .decimal-concept {
+  gap: 0.3rem;
+  min-height: 0;
+  font-size: 0.95rem;
+  padding: 1.3rem 1rem 0.5rem;
+}
+
+.problem-grid--cols-3 .decimal-concept {
+  font-size: 0.9rem;
+  padding-inline: 0.6rem;
+}
+
+.decimal-concept__prompt {
+  text-align: center;
+}
+
+.decimal-concept__compare {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 1.35em;
+  font-weight: 700;
+}
+
+.decimal-concept__circle {
+  width: 1.3em;
+  height: 1.3em;
+  border: 2px solid var(--paper-ink);
+  border-radius: 50%;
+}
+
+.decimal-concept__equation {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 1.2em;
+}
+
+.decimal-concept__numbers {
+  display: flex;
+  gap: 1.2em;
+  font-size: 1.1em;
+}
+
+.decimal-concept__order {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3em;
+  white-space: pre;
+}
+
+.decimal-concept__blank {
+  display: inline-block;
+  width: 2.6em;
+  height: 1.2em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+
+.decimal-concept__blank--wide {
+  width: 5em;
+}
