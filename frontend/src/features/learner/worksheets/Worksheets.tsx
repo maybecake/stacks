@@ -18,10 +18,10 @@ import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorkshee
 import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
 import { VolumeWorksheet } from "./volume/VolumeWorksheet";
+import { WorksheetPicker } from "./WorksheetPicker";
+import type { PickerOption } from "./worksheetSearch";
 
-type WorksheetGenerator = {
-  id: string;
-  label: string;
+type WorksheetGenerator = PickerOption & {
   component: React.FC;
 };
 
@@ -35,49 +35,112 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
   {
     label: "Numbers",
     generators: [
-      { id: "addition", label: "Addition", component: AdditionWorksheet },
-      { id: "place-value", label: "Place Value", component: PlaceValueWorksheet },
-      { id: "multiplication", label: "Multiplication", component: MultiplicationWorksheet },
-      { id: "long-division", label: "Long Division", component: LongDivisionWorksheet },
-      { id: "factors", label: "Factors & Multiples", component: FactorsWorksheet },
+      {
+        id: "addition",
+        label: "Addition",
+        keywords: "plus sum counting",
+        component: AdditionWorksheet,
+      },
+      {
+        id: "place-value",
+        label: "Place Value",
+        keywords: "rounding round expanded form compare digits",
+        component: PlaceValueWorksheet,
+      },
+      {
+        id: "multiplication",
+        label: "Multiplication",
+        keywords: "times multiply area model",
+        component: MultiplicationWorksheet,
+      },
+      {
+        id: "long-division",
+        label: "Long Division",
+        keywords: "divide quotient remainder",
+        component: LongDivisionWorksheet,
+      },
+      {
+        id: "factors",
+        label: "Factors & Multiples",
+        keywords: "prime composite factor tree",
+        component: FactorsWorksheet,
+      },
       {
         id: "order-of-operations",
         label: "Order of Operations",
         component: OrderOfOperationsWorksheet,
+        keywords: "parentheses brackets pemdas",
       },
     ],
   },
   {
     label: "Fractions & decimals",
     generators: [
-      { id: "fractions", label: "Add & Subtract Fractions", component: FractionsWorksheet },
+      {
+        id: "fractions",
+        label: "Add & Subtract Fractions",
+        keywords: "plus minus pie mixed improper",
+        component: FractionsWorksheet,
+      },
       {
         id: "equivalent-fractions",
         label: "Equivalent Fractions",
         component: EquivalentFractionsWorksheet,
+        keywords: "simplify simplest compare pie",
       },
       {
         id: "fraction-multiplication",
         label: "Multiplying Fractions",
         component: FractionMultiplicationWorksheet,
+        keywords: "times multiply area model",
       },
-      { id: "decimals", label: "Decimals", component: DecimalsWorksheet },
+      {
+        id: "decimals",
+        label: "Decimals",
+        keywords: "tenths hundredths add subtract",
+        component: DecimalsWorksheet,
+      },
     ],
   },
   {
     label: "Geometry",
     generators: [
-      { id: "area-perimeter", label: "Area & Perimeter", component: AreaPerimeterWorksheet },
-      { id: "angles", label: "Angles", component: AnglesWorksheet },
-      { id: "volume", label: "Volume", component: VolumeWorksheet },
-      { id: "coordinates", label: "Coordinate Plane", component: CoordinatesWorksheet },
+      {
+        id: "area-perimeter",
+        label: "Area & Perimeter",
+        keywords: "shapes rectangle square units",
+        component: AreaPerimeterWorksheet,
+      },
+      {
+        id: "angles",
+        label: "Angles",
+        keywords: "protractor degrees acute obtuse right",
+        component: AnglesWorksheet,
+      },
+      { id: "volume", label: "Volume", keywords: "cubes box prism 3d", component: VolumeWorksheet },
+      {
+        id: "coordinates",
+        label: "Coordinate Plane",
+        keywords: "graph grid points plot x y",
+        component: CoordinatesWorksheet,
+      },
     ],
   },
   {
     label: "Measurement",
     generators: [
-      { id: "measurement", label: "Unit Conversions", component: MeasurementWorksheet },
-      { id: "elapsed-time", label: "Elapsed Time", component: ElapsedTimeWorksheet },
+      {
+        id: "measurement",
+        label: "Unit Conversions",
+        keywords: "measurement length weight capacity metric customary",
+        component: MeasurementWorksheet,
+      },
+      {
+        id: "elapsed-time",
+        label: "Elapsed Time",
+        keywords: "clock hours minutes time",
+        component: ElapsedTimeWorksheet,
+      },
     ],
   },
 ];
@@ -94,27 +157,11 @@ const Worksheets: React.FC = () => {
   return (
     <div className="worksheets">
       <nav className="worksheets__picker" aria-label="Worksheet type">
-        {WORKSHEET_GROUPS.map((group) => (
-          <div
-            key={group.label}
-            className="worksheets__picker-group"
-            role="group"
-            aria-label={group.label}
-          >
-            <span className="worksheets__picker-label">{group.label}</span>
-            {group.generators.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                className={`worksheets__picker-item${g.id === activeId ? " worksheets__picker-item--active" : ""}`}
-                aria-pressed={g.id === activeId}
-                onClick={() => navigate(`/learner/worksheets/${g.id}`)}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-        ))}
+        <WorksheetPicker
+          groups={WORKSHEET_GROUPS}
+          activeId={activeId}
+          onSelect={(id) => navigate(`/learner/worksheets/${id}`)}
+        />
       </nav>
       <ActiveGenerator key={active.id} />
     </div>

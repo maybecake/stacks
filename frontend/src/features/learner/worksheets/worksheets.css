@@ -11,41 +11,141 @@
   gap: var(--spacing-md);
 }
 
-/* One row per topic: a label, then that topic's worksheet buttons */
+/* Worksheet picker (WorksheetPicker.tsx): a select-like button opening a searchable list */
 .worksheets__picker {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
 }
 
-.worksheets__picker-group {
+.worksheet-picker {
+  position: relative;
+  width: min(100%, 22rem);
+}
+
+.worksheet-picker__trigger {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--spacing-xs);
-}
-
-.worksheets__picker-label {
-  flex: 0 0 10rem;
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.worksheets__picker-item {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  background: none;
+  gap: var(--spacing-sm);
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: var(--spacing-xxs) var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
   cursor: pointer;
 }
 
-.worksheets__picker-item--active {
-  color: var(--text-primary);
+.worksheet-picker__trigger:hover,
+.worksheet-picker__trigger[aria-expanded="true"] {
   border-color: var(--accent);
+}
+
+.worksheet-picker__trigger:focus-visible {
+  outline: none;
   box-shadow: var(--ring);
+}
+
+.worksheet-picker__current {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.worksheet-picker__current-group {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.worksheet-picker__current-label {
+  font-weight: 600;
+}
+
+.worksheet-picker__chevron {
+  color: var(--text-secondary);
+}
+
+.worksheet-picker__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(70vh, 32rem);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.worksheet-picker__search {
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.worksheet-picker__search:focus {
+  outline: none;
+}
+
+.worksheet-picker__list,
+.worksheet-picker__list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.worksheet-picker__list {
+  overflow-y: auto;
+  padding-bottom: var(--spacing-xxs);
+}
+
+.worksheet-picker__group {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xxs);
+}
+
+.worksheet-picker__option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  padding: var(--spacing-xxs) var(--spacing-sm) var(--spacing-xxs) var(--spacing-md);
+  cursor: pointer;
+}
+
+.worksheet-picker__option--highlighted {
+  background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.worksheet-picker__option--current {
+  font-weight: 600;
+}
+
+.worksheet-picker__check {
+  color: var(--accent);
+}
+
+.worksheet-picker__empty {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  padding: var(--spacing-sm);
+  margin: 0;
 }
 
 /* Generator layout: controls sidebar + paper preview */
@@ -335,10 +435,6 @@
 }
 
 @media (max-width: 900px) {
-  .worksheets__picker-label {
-    flex-basis: 100%;
-  }
-
   .worksheet {
     flex-direction: column;
     align-items: stretch;
