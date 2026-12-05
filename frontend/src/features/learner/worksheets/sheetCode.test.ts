@@ -14,7 +14,7 @@ interface TestSettings {
 const CODEC = defineSheetCodec<TestSettings>({
   prefix: "TS",
   defaults: { mode: "a", size: 10, layoutId: "2x3", extras: false, showNumbers: true, seed: 0 },
-  layouts: [gridLayout(2, 3), gridLayout(3, 4)],
+  layouts: [gridLayout(2, 3), gridLayout(3, 4), gridLayout(5, 20)],
   choices: [
     { key: "mode", letters: { a: "A", b: "B" } },
     { key: "size", letters: { 10: "10", 100: "100" } },
@@ -35,6 +35,12 @@ describe("defineSheetCodec", () => {
     expect(CODEC.encode(settings)).toBe("TSB100-34EU-000042");
     expect(CODEC.decode("TSB100-34EU-000042")).toEqual(settings);
     expect(CODEC.decode(" tsa10-23-123456 ")).toEqual({ ...CODEC.defaults, seed: 123456 });
+  });
+
+  it("handles two-digit row counts", () => {
+    const settings = { ...CODEC.defaults, layoutId: "5x20", seed: 1 };
+    expect(CODEC.encode(settings)).toBe("TSA10-520-000001");
+    expect(CODEC.decode("TSA10-520-000001")).toEqual(settings);
   });
 
   it("rejects unknown letters, layouts and flags", () => {

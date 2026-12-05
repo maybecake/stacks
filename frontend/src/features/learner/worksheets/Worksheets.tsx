@@ -18,6 +18,7 @@ import { MultiDigitWorksheet } from "./multi-digit/MultiDigitWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
 import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
+import { TimesTablesWorksheet } from "./times-tables/TimesTablesWorksheet";
 import { VolumeWorksheet } from "./volume/VolumeWorksheet";
 import { WorksheetPicker } from "./WorksheetPicker";
 import type { PickerOption } from "./worksheetSearch";
@@ -53,6 +54,12 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Place Value",
         keywords: "rounding round expanded form compare digits",
         component: PlaceValueWorksheet,
+      },
+      {
+        id: "times-tables",
+        label: "Times Tables",
+        keywords: "multiplication facts drill division timed",
+        component: TimesTablesWorksheet,
       },
       {
         id: "multiplication",

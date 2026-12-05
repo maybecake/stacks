@@ -16,7 +16,7 @@ export function findLayout(layouts: readonly GridLayout[], id: string): GridLayo
   return layouts.find((l) => l.id === id) ?? layouts[0];
 }
 
-/** Sheet code segment for a layout: columns then rows, e.g. "34" for 3 × 4. */
+/** Sheet code segment for a layout: columns then rows, e.g. "34" for 3 × 4 or "520" for 5 × 20. */
 export function encodeLayout(layout: GridLayout): string {
   return `${layout.cols}${layout.rows}`;
 }

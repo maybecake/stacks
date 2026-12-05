@@ -73,7 +73,8 @@ export function defineSheetCodec<S extends { seed: number; layoutId: string }>(
   );
   const flagClass = flags.map((f) => escapeRegExp(f.letter)).join("");
   const pattern = new RegExp(
-    `^${escapeRegExp(prefix)}${choicePatterns.join("")}-(\\d)(\\d)([${flagClass}]*)-(\\d{6})$`,
+    // One digit of columns, then one or two of rows (5 × 20 → "520"), then flag letters.
+    `^${escapeRegExp(prefix)}${choicePatterns.join("")}-(\\d)(\\d{1,2})([${flagClass}]*)-(\\d{6})$`,
   );
   const read = (settings: S, key: keyof S & string) => (settings as Record<string, unknown>)[key];
 

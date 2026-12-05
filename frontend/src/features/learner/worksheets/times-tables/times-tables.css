@@ -1,0 +1,70 @@
+/* Fact drills: many short facts in tight rows, without card borders. */
+.fact-drill .problem-grid {
+  gap: 0 1.25rem;
+}
+
+.fact-drill__score {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2rem;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--paper-ink);
+  margin: -0.5rem 0 0.75rem;
+}
+
+.fact-drill__score-blank {
+  display: inline-block;
+  width: 5em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+
+.fact-problem {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 0.3em;
+  height: 0.72in;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--paper-ink);
+  border: none;
+  border-bottom: 1px dotted var(--paper-rule);
+  border-radius: 0;
+  padding: 0 0 0.35rem;
+}
+
+.problem-grid--rows-16 .fact-problem {
+  height: 0.5in;
+  font-size: 1rem;
+}
+
+.problem-grid--rows-20 .fact-problem {
+  height: 0.4in;
+  font-size: 0.95rem;
+  padding-bottom: 0.2rem;
+}
+
+/* Problem numbers sit inline, before each fact */
+.fact-problem .problem-card__number {
+  position: static;
+  min-width: 2.2em;
+  font-size: 0.65rem;
+}
+
+.fact-problem__blank {
+  flex: 1;
+  max-width: 3em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+
+@media print {
+  .fact-problem {
+    border: none;
+    border-bottom: 1px dotted #94a3b8;
+  }
+}
