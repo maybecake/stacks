@@ -14,6 +14,7 @@ import { FractionMultiplicationWorksheet } from "./fraction-multiplication/Fract
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MeasurementWorksheet } from "./measurement/MeasurementWorksheet";
+import { MultiDigitWorksheet } from "./multi-digit/MultiDigitWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
 import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
@@ -37,9 +38,15 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
     generators: [
       {
         id: "addition",
-        label: "Addition",
-        keywords: "plus sum counting",
+        label: "Addition to 20",
+        keywords: "plus sum counting facts",
         component: AdditionWorksheet,
+      },
+      {
+        id: "add-subtract",
+        label: "Add & Subtract",
+        keywords: "addition subtraction carry borrow regroup multi-digit column",
+        component: MultiDigitWorksheet,
       },
       {
         id: "place-value",

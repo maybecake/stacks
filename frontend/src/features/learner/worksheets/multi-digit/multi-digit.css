@@ -1,0 +1,20 @@
+/* Multi-digit cards: column addition / subtraction on a place-value grid. */
+.multi-digit-problem {
+  justify-content: center;
+  min-height: 140px;
+  font-size: 1.6rem;
+  color: var(--paper-ink);
+}
+
+.problem-grid--rows-4 .multi-digit-problem {
+  min-height: 190px;
+  font-size: 1.9rem;
+}
+
+.problem-grid--cols-4 .multi-digit-problem {
+  font-size: 1.4rem;
+}
+
+.problem-grid--rows-6 .multi-digit-problem {
+  min-height: 0;
+}
