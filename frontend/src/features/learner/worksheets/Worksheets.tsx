@@ -20,6 +20,7 @@ import { MultiDigitWorksheet } from "./multi-digit/MultiDigitWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
 import { NumberLineWorksheet } from "./number-line/NumberLineWorksheet";
 import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
+import { PatternsWorksheet } from "./patterns/PatternsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
 import { TimesTablesWorksheet } from "./times-tables/TimesTablesWorksheet";
 import { VolumeWorksheet } from "./volume/VolumeWorksheet";
@@ -87,6 +88,12 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Order of Operations",
         component: OrderOfOperationsWorksheet,
         keywords: "parentheses brackets pemdas",
+      },
+      {
+        id: "patterns",
+        label: "Patterns & Rules",
+        keywords: "sequence input output in out table function rule algebra",
+        component: PatternsWorksheet,
       },
     ],
   },
