@@ -14,6 +14,7 @@ import { FactorsWorksheet } from "./factors/FactorsWorksheet";
 import { FractionDivisionWorksheet } from "./fraction-division/FractionDivisionWorksheet";
 import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
+import { GraphsWorksheet } from "./graphs/GraphsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MeasurementWorksheet } from "./measurement/MeasurementWorksheet";
 import { MultiDigitWorksheet } from "./multi-digit/MultiDigitWorksheet";
@@ -190,6 +191,17 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Elapsed Time",
         keywords: "clock hours minutes time",
         component: ElapsedTimeWorksheet,
+      },
+    ],
+  },
+  {
+    label: "Data",
+    generators: [
+      {
+        id: "graphs",
+        label: "Graphs & Data",
+        keywords: "bar graph line plot chart data statistics fractions",
+        component: GraphsWorksheet,
       },
     ],
   },

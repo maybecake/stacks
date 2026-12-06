@@ -1,0 +1,111 @@
+/* Graph cards: a titled graph, then three questions with answer lines. */
+.graph-problem {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.75rem;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 0.85rem;
+  color: var(--paper-ink);
+  padding: 1.4rem 0.9rem 0.9rem;
+}
+
+.problem-grid--cols-1 .graph-problem {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1rem;
+}
+
+.graph-problem__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.problem-grid--cols-1 .graph-problem__figure {
+  flex: 0 0 3.6in;
+}
+
+.graph-problem__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.graph-figure {
+  width: 100%;
+  height: auto;
+}
+
+.graph-figure__grid {
+  stroke: var(--paper-rule);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-figure__axis,
+.graph-figure__x {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-figure__bar {
+  fill: #94a3b8;
+  stroke: var(--paper-ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-figure__scale,
+.graph-figure__category,
+.graph-figure__axis-label,
+.graph-figure__tick {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  fill: var(--paper-ink);
+}
+
+.graph-figure__scale {
+  font-size: 9px;
+  text-anchor: end;
+}
+
+.graph-figure__category,
+.graph-figure__tick {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.graph-figure__tick {
+  font-size: 13px;
+}
+
+.graph-figure__axis-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.graph-problem__questions {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.graph-problem__questions li {
+  line-height: 1.35;
+}
+
+/* Answer line on its own row under the question, right-aligned */
+.graph-problem__blank {
+  display: block;
+  width: 6.5em;
+  height: 1.3em;
+  border-bottom: 1.5px solid var(--paper-ink);
+  margin-left: auto;
+}
