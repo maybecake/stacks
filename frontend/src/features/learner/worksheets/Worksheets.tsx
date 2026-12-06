@@ -11,6 +11,7 @@ import { DecimalsWorksheet } from "./decimals/DecimalsWorksheet";
 import { ElapsedTimeWorksheet } from "./elapsed-time/ElapsedTimeWorksheet";
 import { EquivalentFractionsWorksheet } from "./equivalent-fractions/EquivalentFractionsWorksheet";
 import { FactorsWorksheet } from "./factors/FactorsWorksheet";
+import { FractionDivisionWorksheet } from "./fraction-division/FractionDivisionWorksheet";
 import { FractionMultiplicationWorksheet } from "./fraction-multiplication/FractionMultiplicationWorksheet";
 import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
@@ -115,6 +116,12 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Multiplying Fractions",
         component: FractionMultiplicationWorksheet,
         keywords: "times multiply area model",
+      },
+      {
+        id: "fraction-division",
+        label: "Dividing Unit Fractions",
+        keywords: "divide division share word problems bar model",
+        component: FractionDivisionWorksheet,
       },
       {
         id: "decimals",

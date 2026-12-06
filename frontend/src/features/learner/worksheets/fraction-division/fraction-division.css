@@ -1,0 +1,108 @@
+/* Dividing unit fraction cards: an equation (with a model on the first row) or a word problem. */
+.fraction-division {
+  justify-content: flex-start;
+  gap: 0.6rem;
+  min-height: 150px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--paper-ink);
+  padding-top: 1.25rem;
+}
+
+.problem-grid--rows-6 .fraction-division {
+  min-height: 125px;
+}
+
+.problem-grid--cols-3 .fraction-division {
+  font-size: 1.35rem;
+}
+
+.fraction-division__equation {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.fraction-division__whole {
+  font-size: 1.1em;
+}
+
+.fraction-division__op {
+  font-weight: 400;
+}
+
+/* Blank to write the answer on */
+.fraction-division__answer {
+  display: inline-block;
+  width: 2.4em;
+  height: 1.8em;
+  border-bottom: 2px solid var(--paper-ink);
+}
+
+/* Word problems: the story on top, an answer line at the bottom, room to work between. */
+.fraction-division--word {
+  justify-content: space-between;
+  align-items: stretch;
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 1.6rem 1rem 0.75rem;
+}
+
+.problem-grid--cols-3 .fraction-division--word {
+  font-size: 0.8rem;
+  padding-inline: 0.75rem;
+}
+
+.fraction-division .fraction-division__story {
+  line-height: 1.35;
+  color: var(--paper-ink);
+  margin: 0;
+}
+
+.fraction-division__answer-line {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.4em;
+  font-weight: 600;
+}
+
+.fraction-division--word .fraction-division__answer {
+  width: 5em;
+  height: 1.4em;
+  border-bottom-width: 1.5px;
+}
+
+/* Models (FractionDivisionModel.tsx) */
+.fraction-division-model {
+  width: 100%;
+  max-width: 2.6in;
+  height: auto;
+}
+
+.fraction-division-model__part {
+  fill: #e2e8f0;
+}
+
+.fraction-division-model__share {
+  fill: #94a3b8;
+}
+
+.fraction-division-model__line,
+.fraction-division-model__whole,
+.fraction-division-model__outline {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.fraction-division-model__line--dashed {
+  stroke-dasharray: 3 2;
+}
+
+.fraction-division-model__whole,
+.fraction-division-model__outline {
+  stroke-width: 2px;
+}
