@@ -22,6 +22,7 @@ import { NumberLineWorksheet } from "./number-line/NumberLineWorksheet";
 import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
 import { PatternsWorksheet } from "./patterns/PatternsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
+import { ShapesWorksheet } from "./shapes/ShapesWorksheet";
 import { TimesTablesWorksheet } from "./times-tables/TimesTablesWorksheet";
 import { VolumeWorksheet } from "./volume/VolumeWorksheet";
 import { WorksheetPicker } from "./WorksheetPicker";
@@ -158,6 +159,13 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Angles",
         keywords: "protractor degrees acute obtuse right",
         component: AnglesWorksheet,
+      },
+      {
+        id: "shapes",
+        label: "Classifying Shapes",
+        keywords:
+          "triangle quadrilateral square rectangle rhombus parallelogram trapezoid symmetry polygon",
+        component: ShapesWorksheet,
       },
       { id: "volume", label: "Volume", keywords: "cubes box prism 3d", component: VolumeWorksheet },
       {
