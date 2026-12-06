@@ -17,6 +17,7 @@ import { FractionsWorksheet } from "./fractions/FractionsWorksheet";
 import { GraphsWorksheet } from "./graphs/GraphsWorksheet";
 import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MeasurementWorksheet } from "./measurement/MeasurementWorksheet";
+import { MoneyWorksheet } from "./money/MoneyWorksheet";
 import { MultiDigitWorksheet } from "./multi-digit/MultiDigitWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
 import { NumberLineWorksheet } from "./number-line/NumberLineWorksheet";
@@ -191,6 +192,12 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Elapsed Time",
         keywords: "clock hours minutes time",
         component: ElapsedTimeWorksheet,
+      },
+      {
+        id: "money",
+        label: "Money",
+        keywords: "coins bills dollars cents change shopping count",
+        component: MoneyWorksheet,
       },
     ],
   },

@@ -1,0 +1,130 @@
+/* Money cards: coins & bills to count, or a purchase, with answer lines. */
+.money-problem {
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0.6rem;
+  min-height: 140px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--paper-ink);
+  padding: 1.5rem 1rem 0.75rem;
+}
+
+.problem-grid--rows-6 .money-problem {
+  gap: 0.3rem;
+  min-height: 0;
+  font-size: 0.85rem;
+  padding: 1.4rem 1rem 0.45rem;
+}
+
+.problem-grid--rows-6 .money-problem__receipt {
+  gap: 0;
+}
+
+.problem-grid--rows-6 .money-problem__answers {
+  gap: 0.15rem;
+}
+
+.money-problem__pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.06in;
+}
+
+.money-piece--bill {
+  width: 0.7in;
+}
+
+.money-piece--coin {
+  width: 0.38in;
+}
+
+.money-piece__bill {
+  fill: #f1f5f9;
+  stroke: var(--paper-ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.money-piece__inner {
+  fill: none;
+  stroke: var(--paper-muted);
+  stroke-width: 0.75px;
+  vector-effect: non-scaling-stroke;
+}
+
+.money-piece__coin {
+  fill: #e2e8f0;
+  stroke: var(--paper-ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Pennies are copper-coloured in real life; a darker grey tells them apart in black and white. */
+.money-piece--penny .money-piece__coin {
+  fill: #cbd5e1;
+}
+
+.money-piece__label {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--paper-ink);
+}
+
+.money-piece__label--coin {
+  font-size: 7.5px;
+}
+
+.money-problem .money-problem__story {
+  line-height: 1.4;
+  color: var(--paper-ink);
+  margin: 0;
+}
+
+.money-problem__receipt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  list-style: none;
+  border-bottom: 1px dashed var(--paper-muted);
+  margin: 0;
+  padding: 0 0 0.3rem;
+}
+
+.money-problem__receipt li {
+  display: flex;
+  justify-content: space-between;
+}
+
+.money-problem__receipt li > span {
+  display: inline-block;
+}
+
+.money-problem__receipt li > span::first-letter {
+  text-transform: uppercase;
+}
+
+.money-problem__answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.money-problem__answer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.4em;
+  font-weight: 600;
+}
+
+.money-problem__blank {
+  display: inline-block;
+  width: 5em;
+  height: 1.2em;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
