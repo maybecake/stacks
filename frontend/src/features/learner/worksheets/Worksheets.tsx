@@ -17,6 +17,7 @@ import { LongDivisionWorksheet } from "./long-division/LongDivisionWorksheet";
 import { MeasurementWorksheet } from "./measurement/MeasurementWorksheet";
 import { MultiDigitWorksheet } from "./multi-digit/MultiDigitWorksheet";
 import { MultiplicationWorksheet } from "./multiplication/MultiplicationWorksheet";
+import { NumberLineWorksheet } from "./number-line/NumberLineWorksheet";
 import { OrderOfOperationsWorksheet } from "./order-of-operations/OrderOfOperationsWorksheet";
 import { PlaceValueWorksheet } from "./place-value/PlaceValueWorksheet";
 import { TimesTablesWorksheet } from "./times-tables/TimesTablesWorksheet";
@@ -102,6 +103,12 @@ const WORKSHEET_GROUPS: WorksheetGroup[] = [
         label: "Equivalent Fractions",
         component: EquivalentFractionsWorksheet,
         keywords: "simplify simplest compare pie",
+      },
+      {
+        id: "number-line",
+        label: "Fractions on a Number Line",
+        keywords: "number line point mark improper ticks",
+        component: NumberLineWorksheet,
       },
       {
         id: "fraction-multiplication",

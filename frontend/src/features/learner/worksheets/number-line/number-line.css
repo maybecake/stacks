@@ -1,0 +1,85 @@
+/* Number line cards: a prompt and one number line (NumberLineDrawing.tsx). */
+.number-line-problem {
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 150px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-size: 1.05rem;
+  color: var(--paper-ink);
+  padding: 1.4rem 0.75rem 0.6rem;
+}
+
+.problem-grid--rows-6 .number-line-problem {
+  gap: 0.15rem;
+  min-height: 0;
+  font-size: 0.95rem;
+  padding: 1rem 0.75rem 0.4rem;
+}
+
+.problem-grid--rows-6 .number-line {
+  max-width: 3in;
+}
+
+.number-line-problem__prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 1.15em;
+}
+
+.number-line {
+  width: 100%;
+  max-width: 3.4in;
+  height: auto;
+}
+
+.problem-grid--cols-1 .number-line {
+  max-width: 4.8in;
+}
+
+.number-line__axis,
+.number-line__tick,
+.number-line__bar,
+.number-line__blank line {
+  stroke: var(--paper-ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.number-line__bar {
+  stroke-width: 1px;
+}
+
+.number-line__blank rect {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.number-line__whole,
+.number-line__fraction text {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--paper-ink);
+}
+
+.number-line__whole {
+  font-size: 14px;
+}
+
+.number-line__fraction text {
+  font-size: 11px;
+}
+
+.number-line__dot {
+  fill: var(--paper-ink);
+}
+
+/* Full-width cards have room for the prompt beside the line. */
+.problem-grid--cols-1 .number-line-problem {
+  flex-direction: row;
+  gap: 1.5rem;
+  min-height: 0;
+}
